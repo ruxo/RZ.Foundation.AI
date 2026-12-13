@@ -9,9 +9,9 @@
   <ItemGroup>
     <PackageVersion Include="MinVer" Version="8.0.0" />
     <PackageVersion Include="OpenAI" Version="2.15.0" />
-    <PackageVersion Include="Google_GenerativeAI" Version="4.0.1" />
-    <PackageVersion Include="RZ.Foundation.Validation" Version="0.4.0" />
+    <PackageVersion Include="Google_GenerativeAI" Version="4.2.0" />
+    <PackageVersion Include="RZ.Foundation.Validation" Version="0.5.0" />
     <!-- Test -->
-    <PackageVersion Include="TUnit" Version="1.87.12" />
+    <PackageVersion Include="TUnit" Version="1.92.1" />
   </ItemGroup>
 </Project>
