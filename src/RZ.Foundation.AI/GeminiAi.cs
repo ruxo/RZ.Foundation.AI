@@ -22,7 +22,14 @@ public class GeminiAi(string apiKey, HttpClient? http = null, ILogger? logger = 
             (GEMINI_25_FLASH, CostStructure.WithThought(0.15m, 0.6m, 3.5m))
         );
 
-    public static readonly IReadOnlyList<string> SupportedModels = RateTable.Keys.ToArray().AsReadOnly();
+    // Sort by the short-context rate for equal uncached input and output token counts, like OpenAi.SupportedModels.
+    public static readonly IReadOnlyList<string> SupportedModels = RateTable
+        .OrderBy(kv => {
+            var rate = kv.Value.RateFor(0);
+            return rate.InputUsdPerMillion + rate.OutputUsdPerMillion;
+        })
+        .Select(kv => kv.Key)
+        .ToArray().AsReadOnly();
 
     [Obsolete("Use SupportedModels property instead")]
     public static bool IsModelSupported(string model)

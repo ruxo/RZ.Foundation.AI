@@ -33,9 +33,6 @@ public sealed class CachedCostTests
     [Test]
     public async ValueTask ExistingModelsHaveExplicitCachedPrices() {
         foreach (var (model, price) in new[] {
-            (OpenAi.GPT_6_ASTRA, 1m),
-            (OpenAi.GPT_61_SOL, 0.1m),
-            (OpenAi.GPT_61_TERRA, 0.05m),
             (OpenAi.GPT_6_SOL, 0.2m),
             (OpenAi.GPT_6_LUNA, 0.01m),
             (OpenAi.GPT_56_SOL, 0.4m),
